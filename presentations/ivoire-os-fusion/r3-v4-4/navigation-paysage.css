@@ -1,0 +1,67 @@
+.coque-pivot{position:absolute;inset:0;pointer-events:none}
+#planche[data-paysage] .appareil{
+  width:min(100%,805px,max(330px,calc((100svh - 174px)*2.057)));
+  aspect-ratio:1948/947;
+  container-type:inline-size;
+}
+#planche[data-paysage] .coque-pivot{inset:auto;top:0;left:100%;width:48.61396304cqw;height:100cqw;transform:rotate(90deg);transform-origin:top left}
+#planche[data-paysage] .ouverture{
+  left:2.1560575%;top:4.5406547%;width:95.99589322%;height:91.02428722%;
+}
+#planche[data-paysage]{display:flex;flex-direction:column;justify-content:center;gap:23px}
+#planche[data-paysage] .traits{bottom:0;top:auto}
+#planche[data-paysage] .cote{position:static;width:auto;display:contents;text-align:left}
+#planche[data-paysage] #explications{
+ position:static;display:grid;width:min(100%,805px);grid-template-columns:repeat(4,minmax(0,1fr));gap:5px 14px;padding-inline:4px
+}
+#planche[data-paysage] .note{align-self:start}
+#planche[data-paysage] .note[data-ordre="1"]{order:1}
+#planche[data-paysage] .note[data-ordre="2"]{order:2}
+#planche[data-paysage] .note[data-ordre="3"]{order:3}
+@media(max-width:680px){
+ #planche[data-paysage] .appareil{width:100%}
+ #planche[data-paysage] #explications{position:static;margin-top:11px;width:100%;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #planche[data-paysage]{gap:12px}
+}
+@media(max-height:530px) and (min-width:681px){
+ #planche[data-paysage] .appareil{width:min(100%,max(390px,calc((100svh - 148px)*2.057)))}
+}
+.traits{pointer-events:none;z-index:1}
+#planche[data-paysage] .traits{inset:0}
+.scenario-v44{align-self:center;width:min(100%,805px);font-size:13px;color:var(--muted)}
+.scenario-v44 summary{cursor:pointer;width:max-content;min-height:32px;padding-block:5px;color:var(--accent)}
+.options-v44{display:flex;flex-wrap:wrap;align-items:end;gap:8px 12px;margin:5px 0 9px}
+.options-v44 label{display:grid;gap:3px}
+.options-v44 label:has(input){display:flex;align-items:center;min-height:38px}
+.options-v44 :is(select,button){background:#1b1e20;color:var(--fg);border:1px solid #35393a;border-radius:6px;min-height:38px;padding-inline:8px}
+.scenario-v44 :disabled{opacity:.45}
+#planche[data-paysage]{flex:0;padding-block:clamp(10px,5svh,52px) 8px}
+.shell:has(#planche[data-paysage]) .pager{margin-top:auto}
+@media(max-height:520px){#planche[data-paysage]{padding-block:8px}}
+
+#planche[data-tablette] .appareil{
+ width:min(100%,790px,max(430px,calc((100svh - 205px)*1.396)));
+ aspect-ratio:740/530;
+}
+#planche[data-tablette] .coque-pivot{
+ inset:0;width:auto;height:auto;transform:none;
+}
+#planche[data-tablette] .ouverture{
+ left:2.56756757%;top:3.77358491%;width:94.32432432%;height:92.45283019%;
+}
+#planche[data-ordinateur] .appareil{
+ width:min(100%,910px,max(445px,calc((100svh - 230px)*1.454)));
+ aspect-ratio:868/597;
+}
+#planche[data-ordinateur] .coque-pivot{
+ inset:0;width:auto;height:auto;transform:none;
+}
+/* Cache le pixel de transition de l’écran blanc, sous l’ouverture mesurée. */
+#planche[data-ordinateur] .coque-pivot::after{
+ content:"";position:absolute;left:10.48387097%;top:3.85259631%;
+ width:78.80184332%;height:69.68174204%;background:#101619;pointer-events:none;
+}
+#planche[data-ordinateur] .ouverture{
+ left:10.59907834%;top:4.02010050%;width:78.57142857%;height:69.34673367%;
+}
+#planche[data-ordinateur] #explications{width:min(100%,910px)}

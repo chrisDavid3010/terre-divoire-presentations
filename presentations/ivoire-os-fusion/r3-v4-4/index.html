@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Terre d’Ivoire · Fusion</title>
+<link rel="stylesheet" href="navigation-v43.css">
+<link rel="stylesheet" href="calibration.css">
+<link rel="stylesheet" href="navigation-paysage.css">
+<link rel="stylesheet" href="calibration-paysage.css">
+</head>
+<body>
+<main class="shell">
+  <header class="head">
+    <div><div class="brand">TERRE D’IVOIRE</div><div class="muted">Fusion</div></div>
+    <nav class="devices" aria-label="Appareils">
+      <button type="button" id="phone" aria-label="Téléphone" title="Téléphone" aria-pressed="true" disabled></button>
+      <button type="button" id="tablet" aria-label="Tablette" title="Tablette" aria-pressed="false" disabled></button>
+      <button type="button" id="desktop" aria-label="Ordinateur" title="Ordinateur" aria-pressed="false" disabled></button>
+    </nav>
+  </header>
+  <div class="subhead">
+    <div><div class="muted" id="orientation">Téléphone / Portrait</div><h1 id="title">Accueil Fusion</h1></div>
+    <div class="actions">
+      <button type="button" id="rotate" aria-pressed="false" aria-label="Passer en paysage" title="Passer en paysage" disabled></button>
+
+      <button type="button" id="info" aria-pressed="false" aria-controls="explications" disabled></button>
+      <button type="button" id="theme" aria-pressed="false" disabled></button>
+    </div>
+  </div>
+  <section class="planche telephone" id="planche" aria-label="Téléphone portrait interactif">
+    <div class="appareil">
+      <div class="coque-pivot"><img class="coque" draggable="false" alt="" src="passation-v4/references_visuelles/mockups_obligatoires/IMG_6432.png"></div>
+      <div class="ouverture"><iframe id="telephone" title="Téléphone Terre d’Ivoire" src="ecran-accueil.html#appareil=portrait&amp;route=accueil&amp;theme=dark&amp;navigation=v43"></iframe><iframe id="contextuelle" title="Interface contextuelle Terre d’Ivoire" src="ecran-contexte-paysage.html" hidden></iframe></div>
+    </div>
+    <div id="explications" hidden>
+      <div class="cote gauche"></div><div class="cote droite"></div>
+    </div>
+    <svg class="traits" aria-hidden="true"></svg>
+  </section>
+  <details id="scenario-radar" class="scenario-v44" hidden>
+    <summary>Étapes du trajet</summary>
+    <div class="options-v44">
+      <label>Étape <select id="etape-radar">
+        <option value="explore">Exploration libre</option><option value="route">Destination choisie</option>
+        <option value="intersection">Intersection</option><option value="approach">Approche</option><option value="arrive">Arrivée</option>
+      </select></label>
+      <label>Guidage <select id="guidage-radar">
+        <option value="auto">Adaptatif</option><option value="radar">Radar seul</option><option value="minimal">Boussole seule</option>
+      </select></label>
+      <label>Topologie <select id="topologie-radar">
+        <option value="local">Chemin continu fictif</option><option value="zones">Liaison entre lieux</option><option value="unknown">Données inconnues</option>
+      </select></label>
+      <label><input type="checkbox" id="epingle-radar"> Épingler le radar</label>
+    </div>
+  </details>
+  <details id="scenario-signal" class="scenario-v44" hidden>
+    <summary>Scénarios Signal Flow</summary>
+    <div class="options-v44">
+      <label>Situation <select id="type-signal">
+        <option value="ordinary">Message ordinaire</option><option value="critical">Besoin critique</option>
+        <option value="confirmation">Confirmation et message différé</option><option value="safety">Interruption et reprise</option>
+        <option value="contexte">Interaction à proximité</option><option value="objectif">Objectif épinglé</option>
+      </select></label>
+      <button type="button" id="declencher-signal">Déclencher</button>
+    </div>
+  </details>
+  <nav class="pager" aria-label="Parcours des écrans">
+    <button type="button" id="prev" aria-label="Écran précédent" title="Écran précédent" disabled></button>
+    <div class="indexwrap">
+      <button type="button" id="counter" aria-label="Index des écrans" aria-expanded="false" aria-controls="screen-index" disabled></button>
+      <ol id="screen-index" aria-label="Index des écrans" hidden></ol>
+    </div>
+    <button type="button" id="next" aria-label="Écran suivant" title="Écran suivant" disabled></button>
+  </nav>
+</main>
+<script src="navigation-inventaire-v43.js"></script>
+<script src="navigation-v43.js"></script>
+</body>
+</html>

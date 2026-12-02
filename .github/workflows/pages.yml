@@ -1,0 +1,40 @@
+name: Publier la présentation sur GitHub Pages
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer la branche autorisée
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Assembler les fichiers de présentation
+        shell: bash
+        run: |
+          mkdir _site
+          git archive HEAD index.html presentations/ | tar -x -C _site
+      - name: Préparer le site pour Pages
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publier sur GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
