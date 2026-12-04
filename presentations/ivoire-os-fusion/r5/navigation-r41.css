@@ -1,0 +1,85 @@
+/* Mesurer les éléments de navigation séparément du contenu de la dalle. */
+.shell {
+ max-width:1216px;
+ min-height:calc(100 * var(--unite-reference-hauteur));
+ padding-inline:clamp(14px,calc(2.75 * var(--unite-reference-largeur)),38px);
+ padding-block:clamp(12px,calc(2.3 * var(--unite-reference-hauteur)),26px);
+}
+#planche {
+ --coque:clamp(230px,calc(var(--planche-disponible, 556px)*.48613963),326px);
+}
+#planche:not([data-paysage]) .appareil {
+ width:min(calc(100% - 24px),var(--coque));
+}
+#planche:not([data-paysage]) .gauche {right:calc(50% + var(--coque)/2 + 22px)}
+#planche:not([data-paysage]) .droite {left:calc(50% + var(--coque)/2 + 22px)}
+#planche[data-paysage] {padding-block:10px;gap:17px}
+#planche[data-paysage] .appareil {
+ width:min(100%,825px,max(330px,calc(var(--planche-disponible, 392px)*2.05696938)));
+}
+#planche[data-tablette] .appareil {
+ width:min(100%,870px,max(430px,calc(var(--planche-disponible, 566px)*1.39622642)));
+}
+#planche[data-ordinateur] .appareil {
+ width:min(100%,980px,max(445px,calc(var(--planche-disponible, 626px)*1.45393635)));
+}
+#planche[data-tablette] #explications {width:min(100%,870px)}
+#planche[data-ordinateur] #explications {width:min(100%,980px)}
+#planche[data-paysage] #explications {
+ grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));
+}
+#planche[data-paysage] .note {order:var(--ordre,0)}
+
+/* Même ordre de lecture pour les notes horizontales sur toutes les tailles. */
+#planche[data-paysage] .note[data-ordre] {order:var(--ordre,0)}
+
+/* Le compteur partage la rangée de titre sans prendre de place sur la dalle. */
+
+/* Les groupes de chrome alignés partagent le même budget vertical. */
+
+/* Le cadre occupe l’espace affiché. La coque et la dalle gardent leurs unités logiques. */
+.cadre-simule{
+ position:relative;flex:none;
+ inline-size:var(--cadre-largeur,0px);block-size:var(--cadre-hauteur,0px);
+}
+#planche .cadre-simule .appareil{
+ position:absolute;inset:0 auto auto 0;
+ width:var(--appareil-largeur,360px);max-inline-size:none;
+ transform:scale(var(--echelle-appareil,0));transform-origin:0 0;
+}
+#planche:not([data-paysage]) .gauche{right:calc(50% + var(--cadre-largeur,0px)/2 + 22px)}
+#planche:not([data-paysage]) .droite{left:calc(50% + var(--cadre-largeur,0px)/2 + 22px)}
+
+
+/* La dalle hôte garde sa taille. Le même iframe Fusion adopte celle du portrait. */
+#monde-b06,#coque-b06,#apercu-b06,[data-physique-b06] #telephone{position:absolute}
+#monde-b06{inset:0;pointer-events:none}
+#coque-b06{
+ inset:var(--b06-y) auto auto var(--b06-x);
+ width:var(--b06-largeur);height:var(--b06-hauteur);
+ overflow:hidden;pointer-events:none;
+}
+#coque-b06 img{
+ display:block;position:absolute;max-width:none;
+ width:109.71488912%;height:auto;left:-4.85744456%;top:-2.72073922%;
+}
+[data-physique-b06] #telephone{
+ inset:var(--b06-ouverture-y) auto auto var(--b06-ouverture-x);
+ width:328px;height:711px;transform-origin:top left;transform:scale(var(--b06-echelle));
+ mask-image:var(--masque-ouverture-portrait);mask-size:100% 100%;mask-repeat:no-repeat;
+ background:#101c24;
+}
+#apercu-b06{
+ z-index:2;right:calc(100% - var(--b06-x) + 8px);top:max(18px,var(--b06-y));
+ background:var(--active);color:var(--fg);min-height:40px;
+ white-space:nowrap;font-size:13px;
+}
+
+@media(prefers-reduced-motion:no-preference){
+ [data-physique-b06] :is(#coque-b06,#telephone,#apercu-b06){animation:telephone-b06 200ms ease-out both}
+ @keyframes telephone-b06{from{opacity:0;translate:0 7px}}
+}
+
+/* Accès direct : conseil facultatif, indépendant de la composition et du verrouillage natif. */
+.orientation-directe { margin-inline-start: .75rem; font-size: .82rem; color: var(--muted); }
+.orientation-directe[hidden] { display:none; }
